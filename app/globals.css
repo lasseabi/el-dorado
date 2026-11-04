@@ -23,3 +23,18 @@
 
 /* Lasse Hammann · Prevent duplicate Tailwind/CSS translation; keep reader inside viewport. */
 .source-dialog,.reset-dialog{translate:none!important;transform:translate(-50%,-50%)!important;max-height:calc(100dvh - 32px);overflow:hidden}.source-dialog{height:min(760px,calc(100dvh - 48px))}.source-scroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.source-dialog>[data-slot=dialog-title],.source-dialog>[data-slot=dialog-description]{flex-shrink:0}.dialog-close{z-index:2}.source-scroll:focus-visible{outline:2px solid #8e9c70;outline-offset:2px}
+/* Lasse Hammann · Expeditionsübersicht */
+.cover-bottom{display:block}
+.intro-copy em,.edition,.station-number,.station-panel .button span{color:var(--gold)}
+.station-panel{background:#192d25;color:#f2f1e5;color-scheme:dark}
+.station-heading .eyebrow,.station-date{color:#b6c7b9}
+.station-controls button{border-color:#71877a;color:#e3ece3}
+.station-controls button:hover{background:#354d40}
+.station-list{border-color:#455e50}
+.station-list button{color:#e0e9df}
+.station-list button:hover{background:#304b3d}
+.station-list button.selected{background:#406952;color:#fff;box-shadow:inset 3px 0 #a3c69b}
+.case-invite{align-items:center}
+.case-trail{margin:0 0 0 auto;padding:0;display:flex;gap:1.5rem;list-style:none}
+.case-trail li{border-left:1px solid #a88b4c70;padding-left:1rem;color:#d6dfca;font-size:.85rem}
+@media(max-width:800px){.case-invite{flex-wrap:wrap}.case-trail{width:100%;margin:0;gap:.8rem;flex-wrap:wrap}.case-trail li{padding-left:.6rem}}
