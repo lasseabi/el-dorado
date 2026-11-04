@@ -39,3 +39,7 @@
 .case-trail{margin:0 0 0 auto;padding:0;display:flex;gap:1.5rem;list-style:none}
 .case-trail li{border-left:1px solid #a88b4c70;padding-left:1rem;color:#d6dfca;font-size:.85rem}
 @media(max-width:800px){.case-invite{flex-wrap:wrap}.case-trail{width:100%;margin:0;gap:.8rem;flex-wrap:wrap}.case-trail li{padding-left:.6rem}}
+/* Lasse Hammann · Karten mit Finger, Stift oder Maus ordnen. */
+.event-list li:not(.verified){touch-action:none;user-select:none;cursor:grab}
+.event-list li.dragging{position:relative;z-index:1;transform:translateY(var(--drag-offset));opacity:.85;cursor:grabbing;box-shadow:0 5px 18px #243c2940}
+.event-list li.drop-target{outline:2px dashed #527952;outline-offset:1px}

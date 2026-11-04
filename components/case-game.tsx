@@ -1,6 +1,7 @@
 "use client";
 // Lasse Hammann · A source-based investigation, without time pressure.
 import Link from "next/link";
+import type { PointerEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, ChevronUp, ChevronDown, Compass, Fingerprint, GripVertical, LockKeyhole, RotateCcw, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -21,6 +22,42 @@ export function CaseGame(){
   useEffect(()=>{heading.current?.focus({preventScroll:true});},[step,question]);
   function update(p:Partial<GameState>){setState(s=>({...s,...p}));setMessage("");}
   function move(id:string,index:number){if(solved)return;const next=order.filter(x=>x!==id);next.splice(index,0,id);update({order:next});}
+  const drag = useRef<{pointer:number; startY:number} | null>(null);
+  const [destination,setDestination] = useState<string | null>(null);
+
+  function startDrag(event:PointerEvent<HTMLLIElement>){
+    if(solved || !event.isPrimary || event.button !== 0 || (event.target as Element).closest("button")) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {pointer:event.pointerId, startY:event.clientY};
+  }
+
+  function trackDrag(event:PointerEvent<HTMLLIElement>, finish=false){
+    const gesture = drag.current;
+    if(!gesture || gesture.pointer !== event.pointerId) return;
+    const row = event.currentTarget;
+    const offset = event.clientY - gesture.startY;
+    const rows = Array.from(row.parentElement!.children);
+    const target = rows.findIndex(item => {
+      const bounds = item.getBoundingClientRect();
+      const shift = item === row ? parseFloat(row.style.getPropertyValue("--drag-offset")) || 0 : 0;
+      return event.clientY >= bounds.top - shift - 5 && event.clientY <= bounds.bottom - shift + 5;
+    });
+    if(finish){
+      if(Math.abs(offset) >= 5 && target >= 0 && rows[target] !== row) move(row.dataset.event!,target);
+      clearDrag(row);
+    } else if(Math.abs(offset) >= 5){
+      row.style.setProperty("--drag-offset",offset+"px");
+      row.classList.add("dragging");
+      setDestination(rows[target] === row ? null : order[target] ?? null);
+    }
+  }
+
+  function clearDrag(row:HTMLLIElement){
+    drag.current = null;
+    row.style.removeProperty("--drag-offset");
+    row.classList.remove("dragging");
+    setDestination(null);
+  }
   function check(){
     if(step===0){if(order.every((id,i)=>id===events[i].id)){update({solved:true,completed:[...new Set([...completed,0])]});setMessage("Die Reihenfolge stimmt. Die Reise lässt sich jetzt nachvollziehen.");}else setMessage("Noch nicht ganz. Achte auf Ursache und Folge: Was muss bereits geschehen sein, damit das nächste Ereignis möglich wird? Die Textauszüge helfen dir dabei.");}
     if(step===1){if(choice===questions[question].correct){update({solved:true,...(question===2?{completed:[...new Set([...completed,1])]}:{})});setMessage(questions[question].note);}else setMessage("Diese Stelle belegt die Aussage nicht unmittelbar. Achte darauf, was tatsächlich beobachtet oder ausdrücklich nicht bestätigt wird.");}
@@ -34,7 +71,7 @@ export function CaseGame(){
       <div className="task-surface" aria-busy={!ready}>
       {step<3?<><div className="task-meta"><span className="eyebrow">AUFGABE {step+1} / 3</span>{step===1&&<span>Beleg {question+1} von 3</span>}<span>Ohne Zeitdruck</span></div>
         <h2 ref={heading} tabIndex={-1}>{stepNames[step]}</h2>
-        {step===0&&<><p className="task-intro">Fünf undatierte Spuren, eine Reise. Ordne sie anhand ihrer Ursachen und Folgen. Ziehe die Zettel oder nutze die Hoch-/Runter-Tasten. Die Quellen werden nach der Lösung aufgedeckt.</p><ol className="event-list">{order.map((id,index)=>{const e=events.find(item=>item.id===id)!;return <li key={id} draggable={!solved} onDragStart={ev=>{ev.dataTransfer.setData("text/plain",id);ev.dataTransfer.effectAllowed="move";}} onDragOver={ev=>{if(!solved)ev.preventDefault();}} onDrop={ev=>{ev.preventDefault();const dragged=ev.dataTransfer.getData("text/plain");if(events.some(e=>e.id===dragged))move(dragged,index);}} className={solved?"verified":""}><GripVertical size={17} className="grip"/><span className="event-position">{String(index+1).padStart(2,"0")}</span><div><strong>{e.label}</strong><p>{e.detail}</p><button className="source-link" onClick={()=>setSource(e.page)}><BookOpen size={13}/> {solved ? `Quelle: Blatt ${e.page}` : "Textspur lesen"}</button></div><div className="reorder-controls"><button aria-label={`${e.label} nach oben`} disabled={index===0||solved} onClick={()=>move(id,index-1)}><ChevronUp size={17}/></button><button aria-label={`${e.label} nach unten`} disabled={index===4||solved} onClick={()=>move(id,index+1)}><ChevronDown size={17}/></button></div></li>;})}</ol></>}
+        {step===0&&<><p className="task-intro">Fünf undatierte Spuren, eine Reise. Ordne sie anhand ihrer Ursachen und Folgen. Ziehe die Zettel oder nutze die Hoch-/Runter-Tasten. Die Quellen werden nach der Lösung aufgedeckt.</p><ol className="event-list">{order.map((id,index)=>{const e=events.find(item=>item.id===id)!;return <li key={id} data-event={id} onPointerDown={startDrag} onPointerMove={event=>trackDrag(event)} onPointerUp={event=>trackDrag(event,true)} onLostPointerCapture={event=>clearDrag(event.currentTarget)} className={solved?"verified":destination===id?"drop-target":""}><GripVertical size={17} className="grip"/><span className="event-position">{String(index+1).padStart(2,"0")}</span><div><strong>{e.label}</strong><p>{e.detail}</p><button className="source-link" onClick={()=>setSource(e.page)}><BookOpen size={13}/> {solved ? `Quelle: Blatt ${e.page}` : "Textspur lesen"}</button></div><div className="reorder-controls"><button aria-label={`${e.label} nach oben`} disabled={index===0||solved} onClick={()=>move(id,index-1)}><ChevronUp size={17}/></button><button aria-label={`${e.label} nach unten`} disabled={index===4||solved} onClick={()=>move(id,index+1)}><ChevronDown size={17}/></button></div></li>;})}</ol></>}
         {step===1&&<><p className="task-intro">Welche Textstelle belegt diese Aussage am besten? Wähle einen Beleg. Die Zitate stammen aus Mateos fiktivem Tagebuch.</p><div className="claim"><span>DIE AUSSAGE</span><h3>{questions[question].claim}</h3></div><fieldset className="evidence-options"><legend className="sr-only">Passenden Beleg auswählen</legend>{questions[question].choices.map((c,i)=><label key={`${question}-${i}`} className={`${choice===i?"chosen":""} ${solved&&choice===i?"verified":""}`}><input type="radio" name="evidence" checked={choice===i} disabled={solved} onChange={()=>update({choice:i})}/><span><span className="evidence-label">BELEG {String.fromCharCode(65+i)}{solved && ` · BLATT ${c.page}`}</span><q>{c.text}</q></span></label>)}</fieldset><button className="source-link" onClick={()=>setSource(questions[question].choices[choice??0].page)}><BookOpen size={14}/> {choice===null?"Ersten Beleg":"Gewählten Beleg"} im Zusammenhang lesen</button></>}
         {step===2&&<><p className="task-intro">Mehrere Einträge zeigen Veränderung. Welcher benennt am deutlichsten, dass die Heimkehr die Suche nach El Dorado ersetzt?</p><fieldset className="evidence-options"><legend className="sr-only">Wendepunkt auswählen</legend>{turningPoints.map((t,i)=><label key={t.page} className={`${choice===i?"chosen":""} ${solved&&choice===i?"verified":""}`}><input type="radio" name="turning-point" checked={choice===i} disabled={solved} onChange={()=>update({choice:i})}/><span><span className="evidence-label">SPUR {String.fromCharCode(65+i)}{solved && ` · BLATT ${t.page}`}</span><q>{t.quote.text}</q></span></label>)}</fieldset><button className="source-link" onClick={()=>setSource(turningPoints[choice??0].page)}><BookOpen size={14}/> Im Tagebuch nachlesen</button></>}
         <div className={`task-feedback ${solved?"success":""}`} role="status" aria-live="polite">{message&&<><span>{solved?<Check size={19}/>:<Compass size={19}/>}</span><p>{message}</p></>}</div><div className="task-actions"><span>{solved?"Beweis gesichert.":"Du kannst jederzeit im Tagebuch nachsehen."}</span>{solved?<button className="button primary" onClick={next}>{step===2?"Untersuchung abschließen":step===1&&question<2?"Nächster Beleg":"Nächste Aufgabe"}</button>:<button className="button primary" disabled={!ready||(step>0&&choice===null)} onClick={check}>{step===0?"Reihenfolge prüfen":"Beleg prüfen"}</button>}</div>
