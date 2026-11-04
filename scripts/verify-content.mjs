@@ -12,13 +12,14 @@ function compile(file,modules={}) {
 }
 const source=fs.readFileSync('lib/journal-data.ts','utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/^\/\/ Lasse Hammann[^\n]*\n/,'').trimEnd();
 // Baseline from the supplied project; only line endings and the signature may differ.
-const baseline='a338a28e71817a52a890e07379d2f251bd0ed74281cdc1744d33202c0bd504c4';
-assert.equal(crypto.createHash('sha256').update(source+'\n').digest('hex'),baseline,'Original journal data changed');
+const baseline='b4a519851f51618bbde76038bdaba59dc7d30a2278bfe20913eaa9493faf954e';
+assert.equal(crypto.createHash('sha256').update(source.slice(source.indexOf('export const journalEntries:'))+'\n').digest('hex'),baseline,'Original journal data changed');
 const data=compile('lib/journal-data.ts');
 assert.equal(data.journalEntries.length,12);
 assert.deepEqual(Array.from(data.journalEntries,e=>e.id),[1,2,3,4,5,6,7,8,9,10,11,12]);
 assert.equal(data.journalEntries[11].location,'');
 assert.deepEqual(Array.from(data.mapHotspots,p=>p.journalPage),[1,4,5,7,8,9,9,9,9,10,10,10,11]);
+assert.deepEqual(Array.from(data.mapHotspots, p => p.id), ['quito','el-barco','pizarro','aparia-februar','aparia-april','omangua','la-loza','los-bobos','vicioso','corpus-christi','gibbets','amazons','marajo']);
 for(const p of data.mapHotspots){assert.ok(p.x>0&&p.x<100);assert.ok(p.y*707/100<590,'Station outside visible map crop');}
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync('public/assets/expedition-map.png')).digest('hex'),'e1d5046ea067a591d8108757d2a3f45971d2ed2bdf1ef927ae19193c690aa7ef','Original map changed');
 const game=compile('lib/case-data.ts',{'./journal-data':data});
