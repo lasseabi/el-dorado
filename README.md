@@ -14,7 +14,7 @@ Die Punkte stehen für Orte, die Blätter für Momente der Reise. Das sieht man 
 
 Beim Ausprobieren ist mir aufgefallen, dass man die Reise einfach nach Blattnummern sortieren konnte. Damit war die Lösung schon verraten. Im Spiel sind die Textspuren deshalb zunächst undatiert. Um sie zu ordnen, muss man zum Beispiel überlegen, was der Hunger im Lager damit zu tun hat, dass ein Teil der Gruppe allein weiterfährt.
 
-Danach sucht man zu einer Behauptung den passenden Beleg. Klingt Mateo so sicher, weil er etwas selbst gesehen hat? Oder erzählt er nur weiter, was jemand im Lager gesagt hat? Wer zwischen zwei Zitaten schwankt, kann den ganzen Eintrag direkt in der Aufgabe öffnen. [Die Akte ausprobieren](https://lasseabi.github.io/el-dorado/akte/)
+Danach sucht man zu einer Behauptung den passenden Beleg. Klingt Mateo so sicher, weil er etwas selbst gesehen hat? Oder erzählt er nur weiter, was jemand im Lager gesagt hat? Wer zwischen zwei Zitaten schwankt, kann den ganzen Eintrag direkt in der Aufgabe öffnen. Zum Schluss sucht man die Stelle, an der Mateo zum ersten Mal klar ausspricht, wofür die Gruppe überhaupt noch weiterfährt. [Die Akte ausprobieren](https://lasseabi.github.io/el-dorado/akte/)
 
 ## Lokal starten
 
