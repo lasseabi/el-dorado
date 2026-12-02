@@ -6,9 +6,9 @@ In Quito geht es noch um Gold und Zimt. Ein paar Monate später zählt für die 
 
 Die Route orientiert sich an der Expedition von Pizarro und Orellana. Mateo de Ávila ist ein erfundener Erzähler. Seine zwölf Tagebucheinträge erzählen die Reise aus der Sicht von jemandem, der unterwegs vieles nur vom Hörensagen kennt.
 
-## Zwölf Punkte und zwölf Blätter
+## Kartenorte und Tagebuchblätter
 
-Die zwölf anklickbaren Punkte sind Lesestationen entlang der Route und öffnen in ihrer Reihenfolge die zwölf Tagebuchblätter. Sie zeigen nicht für jeden Eintrag den exakten historischen Ort. Blatt 12 wird erst nach erfolgreichem Abschluss der Akte freigeschaltet. Beim Zoomen passt sich der Maßstabsbalken an, damit man die Entfernungen auf dem Fluss einschätzen kann.
+Die 13 anklickbaren Punkte entsprechen den Orten auf der Originalkarte. Sie sind den Tagebuchblättern nach Ort und Reisezeit zugeordnet. Mehrere Siedlungen desselben Flussabschnitts können zum selben Blatt führen. Die Blätter 2, 3 und 6 beschreiben Reiseabschnitte ohne eigenen markierten Ort; sie sind über die Tagebuchliste erreichbar. Blatt 12 nennt keinen genauen Ort und wird erst nach erfolgreichem Abschluss der Akte freigeschaltet. Beim Zoomen passt sich der Maßstabsbalken an, damit man die Entfernungen auf dem Fluss einschätzen kann.
 
 ## Die Akte El Dorado
 
