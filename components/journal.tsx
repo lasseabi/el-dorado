@@ -35,7 +35,7 @@ export function JournalCover() {
   const [selected, setSelected] = useState(0);
   const [selectedPage, setSelectedPage] = useState(1);
   const visited = useVisited();
-  const point = mapHotspots[selected], entry = journalEntries[selectedPage - 1];
+  const entry = journalEntries[selectedPage - 1];
   function selectStation(index:number) {
     setSelected(index);
     setSelectedPage(mapHotspots[index].journalPage);
@@ -47,13 +47,12 @@ export function JournalCover() {
   return <main className="app-shell"><Masthead/>
     <section className="cover-intro"><div><p className="eyebrow">AUF DER SUCHE NACH</p><h1>El Dorado<span>.</span></h1></div><div className="intro-copy"><p>Eine Reise ins Ungewisse.<br/><em>Zwölf Blätter, die alles verändern.</em></p><span>Aufzeichnungen des Mateo de Ávila · Mit der Expedition des Gonzalo Pizarro</span></div></section>
     <section className="expedition-workspace" aria-label="Die Expedition erkunden">
-      <div className="map-column"><div className="section-bar"><span><Compass size={17}/> DIE EXPEDITION</span><span>Quito — Marajó · 1541–1542</span></div><ExpeditionMap selected={selected} onSelect={selectStation} visited={visited}/><div className="map-caption"><span><MapPin size={15}/> 13 Stationen · Die Originalkarte</span><span>Ziehen zum Erkunden · Scrollen zum Zoomen</span></div></div>
+      <div className="map-column"><div className="section-bar"><span><Compass size={17}/> DIE EXPEDITION</span><span>Quito — Marajó · 1541–1542</span></div><ExpeditionMap selected={selected} onSelect={selectStation} visited={visited} lastUnlocked={caseComplete===true}/><div className="map-caption"><span><MapPin size={15}/> 12 Lesestationen · Die Originalkarte</span><span>Ziehen zum Erkunden · Scrollen zum Zoomen</span></div></div>
       <aside className="station-panel">
         <div className="station-heading"><span className="eyebrow">BLATT {String(entry.id).padStart(2,"0")} / 12</span><span className="station-controls"><button aria-label="Vorheriges Blatt" disabled={entry.id === 1} onClick={()=>selectPage(entry.id-1)}><ChevronLeft size={19}/></button><button aria-label="Nächstes Blatt" disabled={entry.id === 12} onClick={()=>selectPage(entry.id+1)}><ChevronRight size={19}/></button></span></div>
-        <h2>{point?.label.replace(/\s\d.*$/, "") ?? entry.title.split(": ").slice(1).join(": ")}</h2>
+        <h2>{entry.title.split(": ").slice(1).join(": ")}</h2>
         <p className="station-date">{entry.title.split(":")[0]}</p>
         {entry.id===12&&!caseComplete?<><blockquote><LockKeyhole size={15}/> Der letzte Eintrag wird nach erfolgreichem Abschluss der Akte El Dorado freigeschaltet.</blockquote><Link className="button primary" href="/akte"><Fingerprint size={17}/> Akte untersuchen</Link></>:<><blockquote>„{entry.content.split("\n\n")[0]}“</blockquote><Link className="button primary" href={`/journal/${entry.id}`}><BookOpen size={17}/> Blatt {String(entry.id).padStart(2,"0")} öffnen</Link></>}
-        {mapHotspots.filter(p => p.journalPage === entry.id).length > 1 && <small>Dieser Eintrag beschreibt mehrere Stationen dieses Flussabschnitts.</small>}
         <div className="station-list" aria-label="Alle Tagebuchblätter">{journalEntries.map(e=><button key={e.id} onClick={()=>selectPage(e.id)} aria-pressed={entry.id===e.id} className={entry.id===e.id?"selected":""}><span className="station-number">{String(e.id).padStart(2,"0")}</span><span>{shortTitle(e.id)}{e.id===12&&!caseComplete?" (gesperrt)":""}</span>{e.id===12&&!caseComplete?<LockKeyhole size={14}/>:visited.includes(e.id)&&<Check size={14} aria-label="Tagebuchblatt geöffnet"/>}</button>)}</div>
       </aside>
     </section>

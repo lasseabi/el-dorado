@@ -17,18 +17,17 @@ export interface MapHotspot {
 const hotspot = (id: string, label: string, px: number, py: number, journalPage: number): MapHotspot => ({ id, label, x: px / 1536 * 100, y: py / 707 * 100, journalPage });
 export const mapHotspots: MapHotspot[] = [
   hotspot("quito", "Quito 2/41", 213, 300, 1),
-  hotspot("el-barco", "El Barco 11/41", 271, 310, 4),
-  hotspot("pizarro", "Pizarro Camp 12/41", 305, 312, 5),
-  hotspot("aparia-februar", "Aparia Village 2/42", 363, 360, 7),
-  hotspot("aparia-april", "Aparia Village 2–4/42", 530, 443, 8),
-  hotspot("omangua", "Omangua’s Village 5/42", 705, 391, 9),
-  hotspot("la-loza", "Pueblo de La Loza", 757, 422, 9),
-  hotspot("los-bobos", "Pueblo de los Bobos", 847, 443, 9),
+  hotspot("el-barco", "El Barco 11/41", 271, 310, 2),
+  hotspot("pizarro", "Pizarro Camp 12/41", 305, 312, 3),
+  hotspot("aparia-februar", "Aparia Village 2/42", 363, 360, 4),
+  hotspot("aparia-april", "Aparia Village 2–4/42", 530, 443, 5),
+  hotspot("omangua", "Omangua’s Village 5/42", 705, 391, 6),
+  hotspot("la-loza", "Pueblo de La Loza", 757, 422, 7),
+  hotspot("los-bobos", "Pueblo de los Bobos", 847, 443, 8),
   hotspot("vicioso", "Pueblo Vicioso 5/42", 889, 428, 9),
   hotspot("corpus-christi", "Corpus Christi Village 6/42", 978, 414, 10),
-  hotspot("gibbets", "Province the Gibbets", 1010, 405, 10),
-  hotspot("amazons", "Battle with Amazons", 1056, 389, 10),
-  hotspot("marajo", "Marajo Island 8/42", 1333, 283, 11),
+  hotspot("amazons", "Battle with Amazons", 1056, 389, 11),
+  hotspot("marajo", "Marajo Island 8/42", 1333, 283, 12),
 ];
 export const journalEntries: JournalEntry[] = [
 {
